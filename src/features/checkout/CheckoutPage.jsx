@@ -19,8 +19,8 @@ import SuccessState from './SuccessState.jsx'
  * and the success state confirms what was sent.
  *
  * Layout: the form + review are two columns at `lg` (review sticky), one
- * column on mobile. The page itself carries its primary CTA, so the mobile
- * bar stays out of the way here (see App.jsx).
+ * column on mobile — where the order review comes first, then the form and
+ * the primary CTA.
  */
 export default function CheckoutPage() {
   usePageMeta({
@@ -114,7 +114,7 @@ export default function CheckoutPage() {
 
       <div className="mt-10 flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-14">
         {/* Form */}
-        <div className="flex min-w-0 flex-1 flex-col gap-8">
+        <div className="order-2 flex min-w-0 flex-1 flex-col gap-8 lg:order-1">
           <div className="rounded-card border border-line bg-card p-5 md:p-6">
             <h2 className="text-h4">Who is this for?</h2>
 
@@ -166,7 +166,7 @@ export default function CheckoutPage() {
         </div>
 
         {/* Read-only review */}
-        <div className="lg:sticky lg:top-24 lg:w-96 lg:shrink-0">
+        <div className="order-1 lg:sticky lg:top-24 lg:order-2 lg:w-96 lg:shrink-0">
           <OrderReview lines={items} subtotal={subtotal} total={total} count={count} />
         </div>
       </div>

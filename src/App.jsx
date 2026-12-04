@@ -2,11 +2,10 @@ import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 
 import { ThemeProvider } from './context/ThemeContext.jsx'
-import { CartProvider, useCart } from './context/CartContext.jsx'
+import { CartProvider } from './context/CartContext.jsx'
 import { ToastProvider } from './components/ui/Toast.jsx'
 import Header from './components/layout/Header.jsx'
 import Footer from './components/layout/Footer.jsx'
-import MobileBar from './components/layout/MobileBar.jsx'
 import HomePage from './features/home/HomePage.jsx'
 import MenuPage from './features/menu/MenuPage.jsx'
 import CartPage from './features/cart/CartPage.jsx'
@@ -16,7 +15,6 @@ import AboutPage from './features/about/AboutPage.jsx'
 import PrivacyPage from './features/legal/PrivacyPage.jsx'
 import QrPage from './features/qr/QrPage.jsx'
 import NotFoundPage from './features/errors/NotFoundPage.jsx'
-import { cn } from './lib/cn.js'
 
 /**
  * The style guide is a build-time artifact, not a page. In a production build
@@ -40,16 +38,11 @@ function ScrollToTop() {
 }
 
 function Shell() {
-  const { count } = useCart()
-  const { pathname } = useLocation()
-  // The mobile bar is the only thing that overlaps content, so only pad when it shows.
-  const showMobileBar = count > 0 && pathname !== '/checkout'
-
   return (
     <div className="flex min-h-screen flex-col bg-page text-ink">
       <ScrollToTop />
       <Header />
-      <main id="main" tabIndex={-1} className={cn('flex-1 outline-none', showMobileBar && 'pb-24 md:pb-0')}>
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<HomePage />} />
@@ -66,7 +59,6 @@ function Shell() {
         </Suspense>
       </main>
       <Footer />
-      <MobileBar />
     </div>
   )
 }
