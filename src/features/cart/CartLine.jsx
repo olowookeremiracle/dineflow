@@ -37,9 +37,25 @@ export default function CartLine({ line, onQty, onRemove }) {
           <button
             type="button"
             onClick={() => onRemove(line.id)}
-            className="inline-flex h-11 items-center px-1 text-meta text-muted underline-offset-4 transition-colors dur-1 hover:text-danger hover:underline"
+            aria-label={`Remove ${dish.name} from your order`}
+            title={`Remove ${dish.name}`}
+            className="grid size-11 shrink-0 place-items-center rounded-pill text-muted transition-colors dur-1 hover:bg-surface hover:text-danger"
           >
-            Remove
+            <svg
+              viewBox="0 0 24 24"
+              className="size-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16" />
+              <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+              <path d="m6 7 1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12" />
+              <path d="M10 11v6M14 11v6" />
+            </svg>
           </button>
         </div>
       </div>
