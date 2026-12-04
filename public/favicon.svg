@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DineFlow">
+  <rect width="64" height="64" rx="14" fill="#0D221A" />
+  <rect x="10" y="10" width="44" height="44" rx="10" fill="#C25E24" />
+  <g transform="translate(19.2 19.2) scale(1.0667)" fill="none" stroke="#FBF9F4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 4.5v5" />
+    <path d="M10.5 4.5v5" />
+    <path d="M14 4.5v5" />
+    <path d="M7 9.5h7" />
+    <path d="M10.5 9.5v3c0 2.6 1.8 4 4 4s4-1.4 4-4" />
+  </g>
+</svg>

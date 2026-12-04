@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DineFlow — Seasonal plates, slow mornings, long dinners</title>
+    <meta
+      name="description"
+      content="DineFlow is an all-day kitchen and dining room. Browse the menu, build your order and send it to us on WhatsApp."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DineFlow — Seasonal plates, slow mornings, long dinners" />
+    <meta
+      property="og:description"
+      content="An all-day kitchen and dining room. Browse the menu, build your order and send it to us on WhatsApp."
+    />
+    <meta property="og:image" content="/images/hero/hero-main.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FBF9F4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101613" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/dmsans-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-600.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('dineflow.theme')
+          var dark = stored
+            ? stored === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+          if (dark) document.documentElement.classList.add('dark')
+        } catch (e) {
+          /* first paint must never depend on storage */
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

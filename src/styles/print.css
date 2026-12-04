@@ -1,0 +1,46 @@
+/* Print sheet for the /qr page.
+   Sanctioned exception: print output is not themed, so the #fff / #000
+   literals below are allowed here and ONLY here — every other file must
+   stay token-only. */
+
+@page {
+  margin: 16mm;
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* Screen-only controls never reach paper. */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Strip the app shell so the card is the only thing on the sheet.
+     Header/footer are siblings of `main`, so hide the whole tree and
+     carve the card back out. */
+  * {
+    visibility: hidden;
+  }
+
+  .qr-card,
+  .qr-card * {
+    visibility: visible;
+  }
+
+  .qr-card {
+    position: absolute;
+    inset: 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 320px;
+    border: none;
+    box-shadow: none;
+    background: #fff;
+    color: #000;
+    align-items: center;
+    text-align: center;
+  }
+}

@@ -1,0 +1,311 @@
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/dmsans-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/dmsans-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/dmsans-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/playfair-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/playfair-700.woff2") format("woff2");
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .no-scroll {
+    overflow: hidden;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 100;
+    transform: translateY(-200%);
+    background-color: var(--brand);
+    color: var(--bg);
+    padding: 12px 18px;
+    border-radius: var(--radius-field);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: transform var(--dur-2) var(--ease-brand);
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+
+  /* Reveal primitive — the only scroll-driven motion in the system. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity var(--dur-reveal) var(--ease-brand),
+      transform var(--dur-reveal) var(--ease-brand);
+  }
+
+  .reveal[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Native <dialog> sheet: focus trap and Esc for free, CSS for motion. */
+  .df-sheet {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .df-sheet::backdrop {
+    background-color: var(--scrim);
+  }
+
+  .df-sheet[open]::backdrop {
+    animation: df-fade var(--dur-2) var(--ease-standard);
+  }
+
+  .df-sheet__panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    max-height: 92vh;
+    background-color: var(--card);
+    border-top: 1px solid var(--line);
+    border-top-left-radius: var(--radius-sheet);
+    border-top-right-radius: var(--radius-sheet);
+    animation: df-sheet-up var(--dur-3) var(--ease-brand);
+  }
+
+  .df-sheet__handle {
+    width: 36px;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    background-color: var(--line);
+    margin: 10px auto 0;
+    flex: none;
+  }
+
+  @media (min-width: 768px) {
+    .df-sheet__panel {
+      left: auto;
+      top: 0;
+      bottom: 0;
+      width: 480px;
+      max-height: none;
+      border-top: 0;
+      border-left: 1px solid var(--line);
+      border-radius: var(--radius-sheet) 0 0 var(--radius-sheet);
+      animation-name: df-sheet-left;
+    }
+
+    .df-sheet__handle {
+      display: none;
+    }
+  }
+
+  @keyframes df-sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes df-sheet-left {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes df-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Logo geometry. Sizes are design values, not colours, so they live with the
+     component instead of the palette. */
+  .logo__badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+  }
+
+  .logo__glyph {
+    width: 18px;
+    height: 18px;
+  }
+
+  .logo__word {
+    font-size: 18px;
+    letter-spacing: 0.19em;
+  }
+
+  .logo[data-size="md"] .logo__badge {
+    width: 34px;
+    height: 34px;
+  }
+
+  .logo[data-size="md"] .logo__glyph {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Light text crossing a photograph keeps a local dark halo so it stays
+     legible where the image is bright. */
+  .df-on-media {
+    text-shadow: var(--shadow-on-media);
+  }
+
+  /* Dish card image zoom. The scale lives here so it is one value, and
+     reduced-motion users keep the hover colour change without movement. */
+  .df-media-zoom {
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+
+  .group:hover .df-media-zoom {
+    transform: scale(1.02);
+  }
+
+  /* A stretched card link fills the card, and the card clips overflow, so the
+     global 2px-offset ring would be cut off. Pull it inside the edge instead. */
+  .df-card-link:focus-visible {
+    outline-offset: -3px;
+    border-radius: var(--radius-card);
+  }
+
+  .logo[data-size="md"] .logo__word {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: var(--dur-1) !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .group:hover .df-media-zoom {
+    transform: none;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+}

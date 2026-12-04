@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DineFlow — Logo Lockups</title>
+<style>
+  @font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:block;src:url('fonts/dmsans-400.woff2') format('woff2');}
+  @font-face{font-family:'DM Sans';font-style:normal;font-weight:500;font-display:block;src:url('fonts/dmsans-500.woff2') format('woff2');}
+  @font-face{font-family:'DM Sans';font-style:normal;font-weight:700;font-display:block;src:url('fonts/dmsans-700.woff2') format('woff2');}
+  @font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:block;src:url('fonts/playfair-600.woff2') format('woff2');}
+  @font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:block;src:url('fonts/playfair-700.woff2') format('woff2');}
+  :root{
+    --forest-900:#0D221A;
+    --forest-800:#14332A;
+    --forest-700:#1B4636;
+    --cream:#F7F1E6;
+    --bone:#FBF9F4;
+    --orange:#C25E24;
+    --orange-lift:#E07A3F;
+    --ink:#191814;
+    --muted:#6C655A;
+    --line:#E7E0D3;
+    --paper:#EFEAE1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{
+    background:var(--paper);
+    font-family:'DM Sans',system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    padding:40px 32px 64px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet-head{max-width:1320px;margin:0 auto 34px;}
+  .eyebrow{
+    font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    color:#8A8175;margin:0 0 10px;
+  }
+  .sheet-head h1{
+    font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:34px;
+    letter-spacing:-.02em;margin:0 0 8px;
+  }
+  .sheet-head p{margin:0;color:#6C655A;font-size:14px;line-height:1.6;max-width:74ch;}
+
+  .grid{
+    max-width:1320px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  }
+  .row-label{
+    grid-column:1 / -1;display:flex;align-items:baseline;gap:14px;
+    margin:26px 0 2px;padding-bottom:10px;border-bottom:1px solid #DCD5C8;
+  }
+  .row-label .tag{
+    font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:#fff;background:var(--forest-700);border-radius:4px;padding:4px 8px;
+  }
+  .row-label h2{
+    font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:20px;margin:0;
+  }
+  .row-label span.desc{font-size:12.5px;color:#6C655A;margin-left:auto;text-align:right;}
+
+  .panel{
+    position:relative;border-radius:10px;min-height:172px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:38px 24px 30px;overflow:hidden;
+  }
+  .panel .label{
+    position:absolute;top:12px;left:14px;font-size:9.5px;font-weight:700;
+    letter-spacing:.2em;text-transform:uppercase;opacity:.5;
+  }
+  .panel.light{background:var(--bone);border:1px solid #E3DCCC;--brand:#1B4636;--accent:var(--orange);--icon:#1B4636;--sub:#6C655A;--hair:#E7E0D3;--plateinner:#FBF9F4;}
+  .panel.dark{background:#101613;border:1px solid #1E2A24;--brand:#F2EDE3;--accent:var(--orange-lift);--icon:#8FBFA8;--sub:#A8A296;--hair:#2A352F;--plateinner:#101613;}
+  .panel.foot{background:var(--forest-900);border:1px solid #17352A;--brand:#F7F1E6;--accent:var(--orange-lift);--icon:#8FBFA8;--sub:#9E988B;--hair:#224036;--plateinner:#0D221A;}
+  .panel.dark .label,.panel.foot .label{color:#B9B2A5;}
+
+  .lockup{display:flex;align-items:center;gap:10px;}
+
+  /* ---------- shared wordmark ---------- */
+  .serif{font-family:'Playfair Display',Georgia,serif;}
+  .sans{font-family:'DM Sans',system-ui,sans-serif;}
+
+  /* ---------- A : editorial split ---------- */
+  .a-mark{width:28px;height:28px;display:block;flex:none;margin-top:-1px;}
+  .a-word{font-size:33px;line-height:1;white-space:nowrap;}
+  .a-word .dine{font-family:'Playfair Display',Georgia,serif;font-weight:600;color:var(--brand);letter-spacing:-.025em;}
+  .a-word .flow{font-family:'DM Sans',system-ui,sans-serif;font-weight:500;color:var(--accent);letter-spacing:.02em;font-size:.9em;}
+
+  /* ---------- B : block mark ---------- */
+  .b-square{
+    width:30px;height:30px;border-radius:7px;background:var(--accent);
+    display:grid;place-items:center;flex:none;
+  }
+  .b-square svg{width:18px;height:18px;}
+  .b-word{
+    font-family:'DM Sans',system-ui,sans-serif;font-weight:700;font-size:18px;
+    letter-spacing:.19em;text-transform:uppercase;white-space:nowrap;
+  }
+  .b-word .dine{color:var(--brand);}
+  .b-word .flow{color:var(--accent);}
+
+  /* ---------- C : plate tittle ---------- */
+  .c-word{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:35px;line-height:1;letter-spacing:-.02em;white-space:nowrap;}
+  .c-word .dine{color:var(--brand);}
+  .c-word .flow{color:var(--accent);font-weight:600;}
+  .i-wrap{position:relative;display:inline-block;}
+  .plate{
+    position:absolute;left:50%;top:.055em;transform:translateX(-50%);
+    width:.185em;height:.185em;border-radius:50%;
+    background:var(--accent);box-shadow:inset 0 0 0 .038em var(--plateinner);
+  }
+
+  /* ---------- D : hybrid ---------- */
+  .d-square{
+    width:30px;height:30px;border-radius:7px;background:var(--accent);
+    display:grid;place-items:center;flex:none;
+  }
+  .d-square svg{width:18px;height:18px;}
+  .d-word{font-size:31px;line-height:1;white-space:nowrap;}
+  .d-word .dine{font-family:'Playfair Display',Georgia,serif;font-weight:600;color:var(--brand);letter-spacing:-.025em;}
+  .d-word .flow{font-family:'DM Sans',system-ui,sans-serif;font-weight:500;color:var(--accent);letter-spacing:.02em;font-size:.9em;}
+
+  /* ---------- footer lockup ---------- */
+  .foot-inner{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;}
+  .foot-tag{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--sub);}
+  .foot-rule{width:52px;height:1px;background:var(--hair);}
+  .foot-links{display:flex;gap:18px;font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);}
+  .foot-copy{font-size:9.5px;letter-spacing:.06em;color:var(--sub);opacity:.7;}
+  .panel.foot .lockup{gap:9px;}
+  .panel.foot .a-word,.panel.foot .c-word{font-size:28px;}
+  .panel.foot .d-word{font-size:26px;}
+  .panel.foot .b-word{font-size:15px;letter-spacing:.22em;}
+  .panel.foot .b-square,.panel.foot .d-square{width:26px;height:26px;border-radius:6px;}
+</style>
+</head>
+<body>
+
+<div class="sheet-head">
+  <p class="eyebrow">DineFlow · Brand exploration</p>
+  <h1>Logo lockups — four directions, three contexts each</h1>
+  <p>Every row is one direction. Left: header on light. Middle: header on dark. Right: footer. The two-colour split is constant (forest + burnt orange); only the values flip in dark mode. Orange is the accent, never the dominant.</p>
+</div>
+
+<div class="grid">
+
+  <!-- ================= A ================= -->
+  <div class="row-label">
+    <span class="tag">A</span>
+    <h2>Editorial Split</h2>
+    <span class="desc">Playfair “Dine” + DM Sans “flow” · fork-tine-to-flow icon</span>
+  </div>
+
+  <div class="panel light">
+    <span class="label">Header · Light</span>
+    <div class="lockup">
+      <svg class="a-mark" viewBox="0 0 24 24" fill="none" stroke="var(--icon)" stroke-width="1.7" stroke-linecap="round">
+        <path d="M6.5 4v6"/><path d="M10 4v6"/><path d="M13.5 4v6"/>
+        <path d="M6.5 10h7"/>
+        <path d="M10 10v3.4c0 3 2 4.6 4.5 4.6s4.5-1.6 4.5-4.6"/>
+        <circle cx="19" cy="13.4" r="1.7" fill="var(--accent)" stroke="none"/>
+      </svg>
+      <span class="a-word"><span class="dine">Dine</span><span class="flow">flow</span></span>
+    </div>
+  </div>
+
+  <div class="panel dark">
+    <span class="label">Header · Dark</span>
+    <div class="lockup">
+      <svg class="a-mark" viewBox="0 0 24 24" fill="none" stroke="var(--icon)" stroke-width="1.7" stroke-linecap="round">
+        <path d="M6.5 4v6"/><path d="M10 4v6"/><path d="M13.5 4v6"/>
+        <path d="M6.5 10h7"/>
+        <path d="M10 10v3.4c0 3 2 4.6 4.5 4.6s4.5-1.6 4.5-4.6"/>
+        <circle cx="19" cy="13.4" r="1.7" fill="var(--accent)" stroke="none"/>
+      </svg>
+      <span class="a-word"><span class="dine">Dine</span><span class="flow">flow</span></span>
+    </div>
+  </div>
+
+  <div class="panel foot">
+    <span class="label">Footer</span>
+    <div class="foot-inner">
+      <div class="lockup">
+        <svg class="a-mark" viewBox="0 0 24 24" fill="none" stroke="var(--icon)" stroke-width="1.7" stroke-linecap="round">
+          <path d="M6.5 4v6"/><path d="M10 4v6"/><path d="M13.5 4v6"/>
+          <path d="M6.5 10h7"/>
+          <path d="M10 10v3.4c0 3 2 4.6 4.5 4.6s4.5-1.6 4.5-4.6"/>
+          <circle cx="19" cy="13.4" r="1.7" fill="var(--accent)" stroke="none"/>
+        </svg>
+        <span class="a-word"><span class="dine">Dine</span><span class="flow">flow</span></span>
+      </div>
+      <div class="foot-rule"></div>
+      <div class="foot-tag">Seasonal plates · Slow mornings</div>
+      <div class="foot-links"><span>Menu</span><span>Visit</span><span>Contact</span></div>
+      <div class="foot-copy">© 2026 DineFlow</div>
+    </div>
+  </div>
+
+  <!-- ================= B ================= -->
+  <div class="row-label">
+    <span class="tag">B</span>
+    <h2>Block Mark</h2>
+    <span class="desc">DM Sans 700, wide tracking · solid square badge</span>
+  </div>
+
+  <div class="panel light">
+    <span class="label">Header · Light</span>
+    <div class="lockup">
+      <span class="b-square">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FBF9F4" stroke-width="1.9" stroke-linecap="round">
+          <path d="M7 4.5v5"/><path d="M10.5 4.5v5"/><path d="M14 4.5v5"/>
+          <path d="M7 9.5h7"/><path d="M10.5 9.5v3c0 2.6 1.8 4 4 4s4-1.4 4-4"/>
+        </svg>
+      </span>
+      <span class="b-word"><span class="dine">Dine</span><span class="flow">Flow</span></span>
+    </div>
+  </div>
+
+  <div class="panel dark">
+    <span class="label">Header · Dark</span>
+    <div class="lockup">
+      <span class="b-square">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FBF9F4" stroke-width="1.9" stroke-linecap="round">
+          <path d="M7 4.5v5"/><path d="M10.5 4.5v5"/><path d="M14 4.5v5"/>
+          <path d="M7 9.5h7"/><path d="M10.5 9.5v3c0 2.6 1.8 4 4 4s4-1.4 4-4"/>
+        </svg>
+      </span>
+      <span class="b-word"><span class="dine">Dine</span><span class="flow">Flow</span></span>
+    </div>
+  </div>
+
+  <div class="panel foot">
+    <span class="label">Footer</span>
+    <div class="foot-inner">
+      <div class="lockup">
+        <span class="b-square">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FBF9F4" stroke-width="1.9" stroke-linecap="round">
+            <path d="M7 4.5v5"/><path d="M10.5 4.5v5"/><path d="M14 4.5v5"/>
+            <path d="M7 9.5h7"/><path d="M10.5 9.5v3c0 2.6 1.8 4 4 4s4-1.4 4-4"/>
+          </svg>
+        </span>
+        <span class="b-word"><span class="dine">Dine</span><span class="flow">Flow</span></span>
+      </div>
+      <div class="foot-rule"></div>
+      <div class="foot-tag">Seasonal plates · Slow mornings</div>
+      <div class="foot-links"><span>Menu</span><span>Visit</span><span>Contact</span></div>
+      <div class="foot-copy">© 2026 DineFlow</div>
+    </div>
+  </div>
+
+  <!-- ================= C ================= -->
+  <div class="row-label">
+    <span class="tag">C</span>
+    <h2>Plate Tittle</h2>
+    <span class="desc">Playfair 700 · the dot of the “i” becomes a plate</span>
+  </div>
+
+  <div class="panel light">
+    <span class="label">Header · Light</span>
+    <div class="lockup">
+      <span class="c-word">
+        <span class="dine">D<span class="i-wrap">ı<span class="plate"></span></span>ne</span><span class="flow">flow</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="panel dark">
+    <span class="label">Header · Dark</span>
+    <div class="lockup">
+      <span class="c-word">
+        <span class="dine">D<span class="i-wrap">ı<span class="plate"></span></span>ne</span><span class="flow">flow</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="panel foot">
+    <span class="label">Footer</span>
+    <div class="foot-inner">
+      <div class="lockup">
+        <span class="c-word">
+          <span class="dine">D<span class="i-wrap">ı<span class="plate"></span></span>ne</span><span class="flow">flow</span>
+        </span>
+      </div>
+      <div class="foot-rule"></div>
+      <div class="foot-tag">Seasonal plates · Slow mornings</div>
+      <div class="foot-links"><span>Menu</span><span>Visit</span><span>Contact</span></div>
+      <div class="foot-copy">© 2026 DineFlow</div>
+    </div>
+  </div>
+
+  <!-- ================= D ================= -->
+  <div class="row-label">
+    <span class="tag">D</span>
+    <h2>Hybrid</h2>
+    <span class="desc">B’s square badge + A’s serif/sans wordmark</span>
+  </div>
+
+  <div class="panel light">
+    <span class="label">Header · Light</span>
+    <div class="lockup">
+      <span class="d-square">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FBF9F4" stroke-width="1.9" stroke-linecap="round">
+          <path d="M7 4.5v5"/><path d="M10.5 4.5v5"/><path d="M14 4.5v5"/>
+          <path d="M7 9.5h7"/><path d="M10.5 9.5v3c0 2.6 1.8 4 4 4s4-1.4 4-4"/>
+        </svg>
+      </span>
+      <span class="d-word"><span class="dine">Dine</span><span class="flow">flow</span></span>
+    </div>
+  </div>
+
+  <div class="panel dark">
+    <span class="label">Header · Dark</span>
+    <div class="lockup">
+      <span class="d-square">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FBF9F4" stroke-width="1.9" stroke-linecap="round">
+          <path d="M7 4.5v5"/><path d="M10.5 4.5v5"/><path d="M14 4.5v5"/>
+          <path d="M7 9.5h7"/><path d="M10.5 9.5v3c0 2.6 1.8 4 4 4s4-1.4 4-4"/>
+        </svg>
+      </span>
+      <span class="d-word"><span class="dine">Dine</span><span class="flow">flow</span></span>
+    </div>
+  </div>
+
+  <div class="panel foot">
+    <span class="label">Footer</span>
+    <div class="foot-inner">
+      <div class="lockup">
+        <span class="d-square">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FBF9F4" stroke-width="1.9" stroke-linecap="round">
+            <path d="M7 4.5v5"/><path d="M10.5 4.5v5"/><path d="M14 4.5v5"/>
+            <path d="M7 9.5h7"/><path d="M10.5 9.5v3c0 2.6 1.8 4 4 4s4-1.4 4-4"/>
+          </svg>
+        </span>
+        <span class="d-word"><span class="dine">Dine</span><span class="flow">flow</span></span>
+      </div>
+      <div class="foot-rule"></div>
+      <div class="foot-tag">Seasonal plates · Slow mornings</div>
+      <div class="foot-links"><span>Menu</span><span>Visit</span><span>Contact</span></div>
+      <div class="foot-copy">© 2026 DineFlow</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

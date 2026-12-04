@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>DineFlow — image candidates</title>
+<style>
+  body{margin:0;padding:20px;background:#1a1a1a;color:#eee;font-family:system-ui,sans-serif;}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;}
+  figure{margin:0;background:#2a2a2a;border-radius:6px;overflow:hidden;}
+  img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#3a3a3a;}
+  figcaption{font-size:12px;padding:4px 6px;color:#bbb;}
+</style>
+</head>
+<body>
+<div class="grid" id="grid"></div>
+<script>
+  const grid = document.getElementById('grid')
+  for (let i = 1; i <= 56; i++) {
+    const n = String(i).padStart(2, '0')
+    const fig = document.createElement('figure')
+    fig.innerHTML = `<img src="candidates/${n}.jpg" loading="eager" alt=""><figcaption>${n}</figcaption>`
+    grid.appendChild(fig)
+  }
+</script>
+</body>
+</html>
